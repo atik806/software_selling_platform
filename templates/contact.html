@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Software Lagbe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <!-- 3D Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Software Lagbe</div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/services">Services</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contact Hero Section -->
+    <section class="contact-hero">
+        <div class="contact-hero-content">
+            <h1 class="glitch" data-text="Get In Touch">Get In Touch</h1>
+            <p class="hero-subtitle">We'd love to hear from you. Let's start a conversation.</p>
+        </div>
+    </section>
+
+    <!-- Contact Information Section -->
+    <section class="contact-info-section">
+        <div class="contact-info-container">
+            <div class="info-card">
+                <div class="info-icon">📍</div>
+                <h3>Address</h3>
+                <p>Basundhora R/A</p>
+                <p class="info-detail">Dhaka, Bangladesh</p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">📞</div>
+                <h3>Phone</h3>
+                <p><a href="tel:01302228993">01302228993</a></p>
+                <p class="info-detail">Available 24/7</p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">✉️</div>
+                <h3>Email</h3>
+                <p><a href="mailto:info@softwarelagbe.com">info@softwarelagbe.com</a></p>
+                <p class="info-detail">Response within 24 hours</p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">🕐</div>
+                <h3>Business Hours</h3>
+                <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                <p class="info-detail">Saturday: 10:00 AM - 4:00 PM</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-form-section">
+        <div class="contact-form-container">
+            <div class="form-wrapper">
+                <h2>Send us a Message</h2>
+                <p class="form-subtitle">Fill out the form below and we'll get back to you as soon as possible.</p>
+
+                <form id="contact-form-page" class="contact-form-page">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contact-name">Full Name</label>
+                            <input type="text" id="contact-name" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Email Address</label>
+                            <input type="email" id="contact-email" name="email" placeholder="your@email.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contact-phone">Phone Number</label>
+                            <input type="tel" id="contact-phone" name="phone" placeholder="+880 1302228993" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-company">Company</label>
+                            <input type="text" id="contact-company" name="company" placeholder="Your Company" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="contact-subject">Subject</label>
+                        <input type="text" id="contact-subject" name="subject" placeholder="What is this about?"
+                            required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" name="message" placeholder="Tell us more about your inquiry..."
+                            rows="6" required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-button">Send Message</button>
+                </form>
+                <div id="contact-form-message"></div>
+            </div>
+
+            <div class="form-side-info">
+                <h3>Why Contact Us?</h3>
+                <div class="side-info-item">
+                    <div class="side-icon">✓</div>
+                    <div>
+                        <h4>Expert Consultation</h4>
+                        <p>Get advice from our experienced team</p>
+                    </div>
+                </div>
+                <div class="side-info-item">
+                    <div class="side-icon">✓</div>
+                    <div>
+                        <h4>Custom Solutions</h4>
+                        <p>Tailored services for your needs</p>
+                    </div>
+                </div>
+                <div class="side-info-item">
+                    <div class="side-icon">✓</div>
+                    <div>
+                        <h4>Quick Response</h4>
+                        <p>We respond within 24 hours</p>
+                    </div>
+                </div>
+                <div class="side-info-item">
+                    <div class="side-icon">✓</div>
+                    <div>
+                        <h4>Dedicated Support</h4>
+                        <p>Your success is our priority</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>What is your typical project timeline?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Project timelines vary based on complexity and scope. Typically, web development projects take
+                        2-4 months, mobile apps 3-6 months, and consulting engagements 1-3 months. We'll provide a
+                        detailed timeline during the initial consultation.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Do you offer ongoing support after project completion?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, we offer comprehensive maintenance and support packages. We can provide 24/7 monitoring, bug
+                        fixes, updates, and feature enhancements based on your needs and budget.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>What technologies do you specialize in?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We work with modern technologies including React, Vue, Angular for frontend; Node.js, Python,
+                        Java for backend; and AWS, Google Cloud, Azure for cloud services. We also specialize in AI/ML,
+                        mobile development, and e-commerce solutions.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>How do you handle project communication?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We maintain regular communication through weekly meetings, daily standups, and a dedicated
+                        project manager. You'll have access to our project management tools for real-time updates and
+                        transparency.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>What is your pricing model?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We offer flexible pricing models including fixed-price projects, time-and-materials, and
+                        retainer-based support. We'll work with you to find a pricing structure that fits your budget
+                        and project requirements.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Can you work with existing codebases?</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Absolutely! We have experience working with legacy systems and existing codebases. We can help
+                        with code refactoring, optimization, feature additions, and migration to modern technologies.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <section class="social-section">
+        <h2 class="section-title">Connect With Us</h2>
+        <p class="section-subtitle">Follow us on social media for updates and insights</p>
+        <div class="social-links-large">
+            <a href="#" class="social-link-large">
+                <span class="social-icon-large">f</span>
+                <span>Facebook</span>
+            </a>
+            <a href="#" class="social-link-large">
+                <span class="social-icon-large">𝕏</span>
+                <span>Twitter</span>
+            </a>
+            <a href="#" class="social-link-large">
+                <span class="social-icon-large">in</span>
+                <span>LinkedIn</span>
+            </a>
+            <a href="#" class="social-link-large">
+                <span class="social-icon-large">📷</span>
+                <span>Instagram</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Ready to Start Your Project?</h2>
+        <p>Let's discuss your requirements and create something amazing together</p>
+        <button class="cta-button"
+            onclick="document.getElementById('contact-form-page').scrollIntoView({behavior: 'smooth'})">Get Started
+            Now</button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Software Lagbe</h3>
+                <p>Building innovative software solutions for modern businesses.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon">f</a>
+                    <a href="#" class="social-icon">t</a>
+                    <a href="#" class="social-icon">in</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/services">Services</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="/services">Web Development</a></li>
+                    <li><a href="/services">Mobile Apps</a></li>
+                    <li><a href="/services">Cloud Solutions</a></li>
+                    <li><a href="/services">AI Integration</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <div class="contact-info">
+                    <p><strong>Address:</strong><br>Basundhora R/A</p>
+                    <p><strong>Phone:</strong><br><a href="tel:01302228993">01302228993</a></p>
+                    <p><strong>Email:</strong><br><a href="mailto:info@softwarelagbe.com">info@softwarelagbe.com</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 Software Lagbe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="{{ url_for('static', filename='js/firebase-init.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/firebase-ready.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/contact.js') }}"></script>
+</body>
+
+</html>

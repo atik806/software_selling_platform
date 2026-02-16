@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Software Lagbe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- 3D Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Software Lagbe</div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/services">Services</a></li>
+                <li><a href="/#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Services Hero Section -->
+    <section class="services-hero">
+        <div class="services-hero-content">
+            <h1 class="glitch" data-text="Our Services">Our Services</h1>
+            <p class="hero-subtitle">Comprehensive solutions tailored to your business needs</p>
+        </div>
+    </section>
+
+    <!-- Main Services Section -->
+    <section class="main-services">
+        <div class="services-container">
+            <!-- Web Development -->
+            <div class="service-detail-card">
+                <div class="service-header">
+                    <div class="service-icon">🚀</div>
+                    <h2>Web Development</h2>
+                </div>
+                <p class="service-description">
+                    We create modern, responsive websites that engage users and drive business growth. Our team specializes in building scalable web applications using the latest technologies.
+                </p>
+                <div class="service-features">
+                    <h3>What We Offer:</h3>
+                    <ul>
+                        <li>Responsive Design</li>
+                        <li>Frontend Development (React, Vue, Angular)</li>
+                        <li>Backend Development (Node.js, Python, PHP)</li>
+                        <li>Database Design & Optimization</li>
+                        <li>API Development</li>
+                        <li>Performance Optimization</li>
+                        <li>SEO Optimization</li>
+                        <li>Security Implementation</li>
+                    </ul>
+                </div>
+                <button class="service-cta" onclick="openScheduleModal()">Get Started</button>
+            </div>
+
+            <!-- Mobile Apps -->
+            <div class="service-detail-card">
+                <div class="service-header">
+                    <div class="service-icon">📱</div>
+                    <h2>Mobile App Development</h2>
+                </div>
+                <p class="service-description">
+                    Build powerful mobile applications for iOS and Android platforms. We develop native and cross-platform apps that deliver exceptional user experiences.
+                </p>
+                <div class="service-features">
+                    <h3>What We Offer:</h3>
+                    <ul>
+                        <li>Native iOS Development (Swift)</li>
+                        <li>Native Android Development (Kotlin)</li>
+                        <li>Cross-Platform Development (React Native, Flutter)</li>
+                        <li>UI/UX Design</li>
+                        <li>App Store Optimization</li>
+                        <li>Push Notifications</li>
+                        <li>Offline Functionality</li>
+                        <li>App Maintenance & Support</li>
+                    </ul>
+                </div>
+                <button class="service-cta" onclick="openScheduleModal()">Get Started</button>
+            </div>
+
+            <!-- Cloud Solutions -->
+            <div class="service-detail-card">
+                <div class="service-header">
+                    <div class="service-icon">☁️</div>
+                    <h2>Cloud Solutions</h2>
+                </div>
+                <p class="service-description">
+                    Migrate to the cloud and scale your infrastructure effortlessly. We provide comprehensive cloud services including deployment, management, and optimization.
+                </p>
+                <div class="service-features">
+                    <h3>What We Offer:</h3>
+                    <ul>
+                        <li>Cloud Migration</li>
+                        <li>AWS Services</li>
+                        <li>Google Cloud Platform</li>
+                        <li>Microsoft Azure</li>
+                        <li>Infrastructure as Code</li>
+                        <li>DevOps Solutions</li>
+                        <li>Monitoring & Analytics</li>
+                        <li>Disaster Recovery</li>
+                    </ul>
+                </div>
+                <button class="service-cta" onclick="openScheduleModal()">Get Started</button>
+            </div>
+
+            <!-- AI Integration -->
+            <div class="service-detail-card">
+                <div class="service-header">
+                    <div class="service-icon">🤖</div>
+                    <h2>AI & Machine Learning</h2>
+                </div>
+                <p class="service-description">
+                    Leverage artificial intelligence to automate processes and gain valuable insights. We integrate cutting-edge AI solutions into your applications.
+                </p>
+                <div class="service-features">
+                    <h3>What We Offer:</h3>
+                    <ul>
+                        <li>Machine Learning Models</li>
+                        <li>Natural Language Processing</li>
+                        <li>Computer Vision</li>
+                        <li>Predictive Analytics</li>
+                        <li>Chatbot Development</li>
+                        <li>Data Analysis</li>
+                        <li>Model Training & Optimization</li>
+                        <li>AI Consulting</li>
+                    </ul>
+                </div>
+                <button class="service-cta" onclick="openScheduleModal()">Get Started</button>
+            </div>
+
+            <!-- E-Commerce -->
+            <div class="service-detail-card">
+                <div class="service-header">
+                    <div class="service-icon">🛒</div>
+                    <h2>E-Commerce Solutions</h2>
+                </div>
+                <p class="service-description">
+                    Build and manage powerful e-commerce platforms that drive sales. From storefront design to payment integration, we handle it all.
+                </p>
+                <div class="service-features">
+                    <h3>What We Offer:</h3>
+                    <ul>
+                        <li>E-Commerce Platform Development</li>
+                        <li>Payment Gateway Integration</li>
+                        <li>Inventory Management</li>
+                        <li>Shopping Cart Optimization</li>
+                        <li>Product Catalog Management</li>
+                        <li>Order Management System</li>
+                        <li>Customer Analytics</li>
+                        <li>Multi-Channel Integration</li>
+                    </ul>
+                </div>
+                <button class="service-cta" onclick="openScheduleModal()">Get Started</button>
+            </div>
+
+            <!-- Consulting -->
+            <div class="service-detail-card">
+                <div class="service-header">
+                    <div class="service-icon">💼</div>
+                    <h2>IT Consulting</h2>
+                </div>
+                <p class="service-description">
+                    Get expert guidance on technology strategy and digital transformation. Our consultants help you make informed decisions for your business.
+                </p>
+                <div class="service-features">
+                    <h3>What We Offer:</h3>
+                    <ul>
+                        <li>Technology Strategy</li>
+                        <li>Digital Transformation</li>
+                        <li>System Architecture Design</li>
+                        <li>Technology Stack Selection</li>
+                        <li>Process Optimization</li>
+                        <li>Security Audits</li>
+                        <li>Performance Analysis</li>
+                        <li>Team Training & Support</li>
+                    </ul>
+                </div>
+                <button class="service-cta" onclick="openScheduleModal()">Get Started</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Process Section -->
+    <section class="service-process">
+        <h2 class="section-title">Our Service Process</h2>
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">01</div>
+                <h3>Discovery</h3>
+                <p>We understand your business goals, challenges, and requirements through detailed consultation.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">02</div>
+                <h3>Planning</h3>
+                <p>We create a comprehensive project plan with timelines, milestones, and deliverables.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">03</div>
+                <h3>Development</h3>
+                <p>Our expert team develops your solution using agile methodology and best practices.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">04</div>
+                <h3>Testing</h3>
+                <p>Rigorous testing ensures quality, performance, and security of your solution.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">05</div>
+                <h3>Deployment</h3>
+                <p>We deploy your solution smoothly with minimal downtime and full support.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">06</div>
+                <h3>Support</h3>
+                <p>Ongoing maintenance and support to ensure your solution runs smoothly.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack Section -->
+    <section class="tech-stack">
+        <h2 class="section-title">Technologies We Use</h2>
+        <div class="tech-categories">
+            <div class="tech-category">
+                <h3>Frontend</h3>
+                <div class="tech-items">
+                    <span class="tech-item">React</span>
+                    <span class="tech-item">Vue.js</span>
+                    <span class="tech-item">Angular</span>
+                    <span class="tech-item">TypeScript</span>
+                    <span class="tech-item">Tailwind CSS</span>
+                </div>
+            </div>
+            <div class="tech-category">
+                <h3>Backend</h3>
+                <div class="tech-items">
+                    <span class="tech-item">Node.js</span>
+                    <span class="tech-item">Python</span>
+                    <span class="tech-item">Java</span>
+                    <span class="tech-item">PHP</span>
+                    <span class="tech-item">Go</span>
+                </div>
+            </div>
+            <div class="tech-category">
+                <h3>Databases</h3>
+                <div class="tech-items">
+                    <span class="tech-item">MongoDB</span>
+                    <span class="tech-item">PostgreSQL</span>
+                    <span class="tech-item">MySQL</span>
+                    <span class="tech-item">Firebase</span>
+                    <span class="tech-item">Redis</span>
+                </div>
+            </div>
+            <div class="tech-category">
+                <h3>Cloud & DevOps</h3>
+                <div class="tech-items">
+                    <span class="tech-item">AWS</span>
+                    <span class="tech-item">Google Cloud</span>
+                    <span class="tech-item">Azure</span>
+                    <span class="tech-item">Docker</span>
+                    <span class="tech-item">Kubernetes</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Ready to Transform Your Business?</h2>
+        <p>Let's discuss which service is right for you</p>
+        <button class="cta-button" onclick="openScheduleModal()">Schedule a Meeting</button>
+    </section>
+
+    <!-- Schedule Meeting Modal -->
+    <div id="schedule-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Schedule a Meeting</h2>
+            <p class="modal-subtitle">Let's discuss your project and how we can help</p>
+            <form id="schedule-form" class="schedule-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="full-name">Full Name</label>
+                        <input type="text" id="full-name" name="full_name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Company</label>
+                        <input type="text" id="company" name="company" placeholder="Your Company" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="meeting-date">Preferred Date</label>
+                        <input type="date" id="meeting-date" name="meeting_date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="meeting-time">Preferred Time</label>
+                        <input type="time" id="meeting-time" name="meeting_time" required>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="service-type">Service Type</label>
+                    <select id="service-type" name="service_type" required>
+                        <option value="">Select a service</option>
+                        <option value="web-development">Web Development</option>
+                        <option value="mobile-apps">Mobile App Development</option>
+                        <option value="cloud-solutions">Cloud Solutions</option>
+                        <option value="ai-integration">AI & Machine Learning</option>
+                        <option value="ecommerce">E-Commerce Solutions</option>
+                        <option value="consulting">IT Consulting</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="project-details">Project Details</label>
+                    <textarea id="project-details" name="project_details" placeholder="Tell us about your project..." rows="4" required></textarea>
+                </div>
+
+                <button type="submit" class="submit-button">Confirm Meeting</button>
+            </form>
+            <div id="schedule-message"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Software Lagbe</h3>
+                <p>Building innovative software solutions for modern businesses.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon">f</a>
+                    <a href="#" class="social-icon">t</a>
+                    <a href="#" class="social-icon">in</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/services">Services</a></li>
+                    <li><a href="/#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="/services">Web Development</a></li>
+                    <li><a href="/services">Mobile Apps</a></li>
+                    <li><a href="/services">Cloud Solutions</a></li>
+                    <li><a href="/services">AI Integration</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <div class="contact-info">
+                    <p><strong>Address:</strong><br>Basundhora R/A</p>
+                    <p><strong>Phone:</strong><br><a href="tel:01302228993">01302228993</a></p>
+                    <p><strong>Email:</strong><br><a href="mailto:info@softwarelagbe.com">info@softwarelagbe.com</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 Software Lagbe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script type="module" src="{{ url_for('static', filename='js/firebase-init.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/firebase-ready.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/services.js') }}"></script>
+</body>
+</html>

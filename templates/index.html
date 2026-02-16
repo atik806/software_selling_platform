@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechVision - Software Solutions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- 3D Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Software Lagbe</div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/services">Services</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="glitch" data-text="Building Tomorrow's Software">Building Tomorrow's Software</h1>
+            <p class="hero-subtitle">Innovative solutions for modern businesses</p>
+            <button class="cta-button" id="schedule-btn">Schedule a Meeting</button>
+        </div>
+        <div class="floating-cube"></div>
+    </section>
+
+    <!-- Schedule Meeting Modal -->
+    <div id="schedule-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Schedule a Meeting</h2>
+            <p class="modal-subtitle">Let's discuss your project and how we can help</p>
+            <form id="schedule-form" class="schedule-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="full-name">Full Name</label>
+                        <input type="text" id="full-name" name="full_name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Company</label>
+                        <input type="text" id="company" name="company" placeholder="Your Company" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="meeting-date">Preferred Date</label>
+                        <input type="date" id="meeting-date" name="meeting_date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="meeting-time">Preferred Time</label>
+                        <input type="time" id="meeting-time" name="meeting_time" required>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="service-type">Service Type</label>
+                    <select id="service-type" name="service_type" required>
+                        <option value="">Select a service</option>
+                        <option value="web-development">Web Development</option>
+                        <option value="mobile-apps">Mobile Apps</option>
+                        <option value="cloud-solutions">Cloud Solutions</option>
+                        <option value="ai-integration">AI Integration</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="project-details">Project Details</label>
+                    <textarea id="project-details" name="project_details" placeholder="Tell us about your project..." rows="4" required></textarea>
+                </div>
+
+                <button type="submit" class="submit-button">Confirm Meeting</button>
+            </form>
+            <div id="schedule-message"></div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="card-icon">🚀</div>
+                <h3>Web Development</h3>
+                <p>Modern, responsive websites built with cutting-edge technologies</p>
+            </div>
+            <div class="service-card">
+                <div class="card-icon">📱</div>
+                <h3>Mobile Apps</h3>
+                <p>Native and cross-platform mobile applications</p>
+            </div>
+            <div class="service-card">
+                <div class="card-icon">☁️</div>
+                <h3>Cloud Solutions</h3>
+                <p>Scalable cloud infrastructure and deployment</p>
+            </div>
+            <div class="service-card">
+                <div class="card-icon">🤖</div>
+                <h3>AI Integration</h3>
+                <p>Smart automation and machine learning solutions</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-container">
+            <div class="about-content">
+                <h2 class="section-title">About Us</h2>
+                <p>We are a team of passionate developers and designers creating innovative software solutions. With years of experience and cutting-edge technology, we transform ideas into reality.</p>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="150">0</span>
+                        <span class="stat-label">Projects</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="50">0</span>
+                        <span class="stat-label">Clients</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="15">0</span>
+                        <span class="stat-label">Team Members</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-visual">
+                <div class="rotating-sphere"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <form id="contact-form" class="contact-form">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit" class="submit-button">Send Message</button>
+        </form>
+        <div id="form-message"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Software Lagbe</h3>
+                <p>Building innovative software solutions for modern businesses.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon">f</a>
+                    <a href="#" class="social-icon">t</a>
+                    <a href="#" class="social-icon">in</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Web Development</a></li>
+                    <li><a href="#">Mobile Apps</a></li>
+                    <li><a href="#">Cloud Solutions</a></li>
+                    <li><a href="#">AI Integration</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <div class="contact-info">
+                    <p><strong>Address:</strong><br>Basundhora R/A</p>
+                    <p><strong>Phone:</strong><br><a href="tel:01302228993">01302228993</a></p>
+                    <p><strong>Email:</strong><br><a href="mailto:info@softwarelagbe.com">info@softwarelagbe.com</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 Software Lagbe. All rights reserved.</p>
+            <a href="/admin" class="admin-login-btn">Admin Login</a>
+        </div>
+    </footer>
+
+    <script type="module" src="{{ url_for('static', filename='js/firebase-init.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/firebase-ready.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

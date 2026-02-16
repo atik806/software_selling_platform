@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Software Lagbe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    <!-- 3D Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-dashboard">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <h2>Software Lagbe</h2>
+                <p>Admin Panel</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" data-section="overview">
+                    <span class="menu-icon">📊</span>
+                    <span>Overview</span>
+                </a>
+                <a href="#" class="menu-item" data-section="contacts">
+                    <span class="menu-icon">📧</span>
+                    <span>Contacts</span>
+                </a>
+                <a href="#" class="menu-item" data-section="meetings">
+                    <span class="menu-icon">📅</span>
+                    <span>Meetings</span>
+                </a>
+                <a href="#" class="menu-item" data-section="settings">
+                    <span class="menu-icon">⚙️</span>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logout-btn" class="logout-button">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div class="header-left">
+                    <h1 id="page-title">Dashboard Overview</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <span id="user-email">Admin</span>
+                        <div class="user-avatar">👤</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="admin-content">
+                <!-- Overview Section -->
+                <section id="overview-section" class="content-section active">
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-icon">📧</div>
+                            <div class="stat-details">
+                                <h3>Total Contacts</h3>
+                                <p class="stat-number" id="total-contacts">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon">📅</div>
+                            <div class="stat-details">
+                                <h3>Total Meetings</h3>
+                                <p class="stat-number" id="total-meetings">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-details">
+                                <h3>Pending Meetings</h3>
+                                <p class="stat-number" id="pending-meetings">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-details">
+                                <h3>This Month</h3>
+                                <p class="stat-number" id="this-month">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-activity">
+                        <h2>Recent Activity</h2>
+                        <div id="recent-list" class="activity-list">
+                            <p class="empty-message">No recent activity</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Contacts Section -->
+                <section id="contacts-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Get In Touch Messages</h2>
+                        <input type="text" id="contacts-search" placeholder="Search messages..." class="search-input">
+                    </div>
+                    <div id="contacts-list" class="data-table">
+                        <p class="empty-message">Loading messages...</p>
+                    </div>
+                </section>
+
+                <!-- Meetings Section -->
+                <section id="meetings-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Meeting Requests</h2>
+                        <input type="text" id="meetings-search" placeholder="Search meetings..." class="search-input">
+                    </div>
+                    <div id="meetings-list" class="data-table">
+                        <p class="empty-message">Loading meetings...</p>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settings-section" class="content-section">
+                    <div class="settings-container">
+                        <h2>Settings</h2>
+                        
+                        <div class="settings-group">
+                            <h3>Company Information</h3>
+                            <div class="setting-item">
+                                <label>Company Name</label>
+                                <input type="text" id="company-name" value="Software Lagbe" class="setting-input">
+                            </div>
+                            <div class="setting-item">
+                                <label>Address</label>
+                                <input type="text" id="company-address" value="Basundhora R/A" class="setting-input">
+                            </div>
+                            <div class="setting-item">
+                                <label>Phone</label>
+                                <input type="text" id="company-phone" value="01302228993" class="setting-input">
+                            </div>
+                            <div class="setting-item">
+                                <label>Email</label>
+                                <input type="email" id="company-email" value="info@softwarelagbe.com" class="setting-input">
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <h3>Admin Account</h3>
+                            <div class="setting-item">
+                                <label>Change Password</label>
+                                <input type="password" id="new-password" placeholder="Enter new password" class="setting-input">
+                                <button class="save-button" onclick="updatePassword()">Update Password</button>
+                            </div>
+                        </div>
+
+                        <button class="save-button" onclick="saveSettings()">Save All Settings</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="detail-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script type="module" src="{{ url_for('static', filename='js/firebase-init.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/firebase-ready.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/admin-dashboard.js') }}"></script>
+</body>
+</html>
