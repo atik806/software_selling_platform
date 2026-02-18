@@ -1,5 +1,5 @@
 # Software Lagbe - Software Solutions Platform
-
+vercel : https://software-selling-platform.vercel.app/
 A modern, full-stack web application for a software development company. Built with Flask backend and Firebase for real-time data management, featuring an admin dashboard for managing contacts and meeting requests.
 
 ## Features
